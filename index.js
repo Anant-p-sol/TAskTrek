@@ -24,6 +24,7 @@ const todoArr = [
       description: "Deploy the Node.js application to Heroku or Vercel."
     }
 ]
+app.use(express.json());
 
 app.get("/", (req, res) => {
   res.send("Hello, TAskTrek project!");
@@ -41,6 +42,22 @@ app.get("/todos/:id", (req, res) => {
     res.status(404).send({ error: "Todo not found" });
   }
 });
+
+app.post("/todos", (req, res) => {
+  const newTodo = {
+    id: todoArr.length + 1,
+    task: req.body.task,        
+    completed: req.body.completed || false,
+    dueDate: req.body.dueDate || null,
+    priority: req.body.priority || "Medium",
+    description: req.body.description || ""
+    };
+    todoArr.push(newTodo);
+    res.status(201).send(newTodo);
+});
+
+
+
 
 const PORT = process.env.PORT || 3030;
 

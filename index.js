@@ -31,10 +31,20 @@ app.get("/", (req, res) => {
 app.get("/todos", (req, res) => {
   res.send(todoArr);
 });
+app.get("/todos/:id", (req, res) => {
+  const todoId = parseInt(req.params.id);
+  const todo = todoArr.find(t => t.id === todoId);
+  
+  if (todo) {
+    res.send(todo);
+  } else {
+    res.status(404).send({ error: "Todo not found" });
+  }
+});
 
 const PORT = process.env.PORT || 3030;
 
 
 app.listen(PORT, () => {
-  console.log("Server is running on ${PORT} ");
+  console.log(`Server is running on ${PORT}`);
 }); 
